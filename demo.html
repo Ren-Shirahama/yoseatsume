@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>YOSEATSUME（デモ版）</title>
+  <title>YOSEATSUME（ポートフォリオ用デモ）</title>
 
   <meta name="theme-color" content="#FFFFFF">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
       overflow: hidden;
       background-color: #FFFFFF;
       padding-top: env(safe-area-inset-top);
-      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
     }
     iframe {
       width: 100%;
@@ -30,125 +30,90 @@
       background-color: #FBF4EA;
     }
 
-    /* デモ案内モーダル */
-    .demo-overlay {
+    /* 左上に配置する案内カード */
+    .demo-toast {
       position: fixed;
-      inset: 0;
-      background: rgba(34, 34, 34, 0.55);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 16px;
+      width: calc(100% - 32px);
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid #E2DDD5;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
       z-index: 9999;
-      opacity: 1;
-      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .demo-overlay.hidden {
+    .demo-toast.hidden {
       opacity: 0;
+      transform: translateY(-10px);
       pointer-events: none;
     }
-    .demo-modal {
-      background: #FFFFFF;
-      border-radius: 16px;
-      max-width: 400px;
-      width: 100%;
-      padding: 28px 24px 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-      border-top: 6px solid #EE3800;
-      color: #222222;
-      line-height: 1.7;
-    }
-    .demo-badge {
-      display: inline-block;
-      background: #FFF0EB;
-      color: #EE3800;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.05em;
-    }
-    .demo-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #111111;
-    }
-    .demo-text {
-      font-size: 13.5px;
-      color: #444444;
-      margin-bottom: 14px;
-    }
-    .demo-list {
-      background: #FBF4EA;
-      border-radius: 10px;
-      padding: 12px 14px;
+    .demo-toast-body {
       font-size: 12.5px;
+      line-height: 1.6;
       color: #333333;
-      margin-bottom: 20px;
-      list-style: none;
     }
-    .demo-list li {
-      position: relative;
-      padding-left: 16px;
-      margin-bottom: 4px;
-    }
-    .demo-list li:last-child {
-      margin-bottom: 0;
-    }
-    .demo-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #EE3800;
-      font-weight: bold;
-    }
-    .demo-btn {
-      width: 100%;
-      background: #EE3800;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 999px;
-      padding: 13px;
-      font-size: 14px;
+    .demo-toast-title {
       font-weight: 700;
+      color: #111111;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #EE3800;
+      display: inline-block;
+    }
+    .demo-close {
+      background: #F4F1EC;
+      border: none;
+      color: #555555;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background 0.15s ease;
     }
-    .demo-btn:hover {
-      background: #D63200;
-    }
-    .demo-btn:active {
-      transform: scale(0.98);
+    .demo-close:hover {
+      background: #E8E3DA;
+      color: #111111;
     }
   </style>
 </head>
 <body>
 
-  <!-- ウェルカムモーダル -->
-  <div class="demo-overlay" id="demoOverlay">
-    <div class="demo-modal">
-      <span class="demo-badge">PORTFOLIO DEMO</span>
-      <h2 class="demo-title">ご覧いただきありがとうございます！</h2>
-      <p class="demo-text">
-        こちらはポートフォリオ公開用のデモ環境です。データはすべて架空のものを使用しておりますので、ぜひ実際に操作をお試しください。
-      </p>
-      <ul class="demo-list">
-        <li>「きになる」「見送り」ボタンの切り替え</li>
-        <li>ふせんメモの入力・保存</li>
-        <li>芸人の追加・削除や絞り込み検索</li>
-      </ul>
-      <button class="demo-btn" id="closeDemoBtn">アプリを試してみる</button>
+  <!-- 画面を塞がないカード -->
+  <div class="demo-toast" id="demoToast" role="status">
+    <div class="demo-toast-body">
+      <div class="demo-toast-title">
+        <span class="demo-dot"></span>ポートフォリオ用デモ環境
+      </div>
+      ご覧いただきありがとうございます。架空データを使用しておりますので、「きになる」「見送り」ボタンやふせんメモ、すきな芸人追加などご自由に操作をお試しください。
     </div>
+    <button class="demo-close" id="closeDemoBtn">閉じる</button>
   </div>
 
   <iframe src="https://script.google.com/macros/s/AKfycbxYZTJuMdWh8oXuCAOgz0LcWmrHzcWUFeWCSMG2dEPJT4vGmYDDoPNltpeYg58FjNJp/exec" allow="clipboard-read; clipboard-write"></iframe>
 
   <script>
     document.getElementById('closeDemoBtn').addEventListener('click', function() {
-      document.getElementById('demoOverlay').classList.add('hidden');
+      document.getElementById('demoToast').classList.add('hidden');
     });
   </script>
 </body>
