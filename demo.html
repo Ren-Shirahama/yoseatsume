@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>YOSEATSUME</title>
+  <title>YOSEATSUME（デモ版）</title>
 
-  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,8 +18,9 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #FFFFFF; /* ← ここを白に変更！ */
-      padding-top: env(safe-area-inset-top); /* 時計の裏の余白を白で確保 */
+      background-color: #FFFFFF;
+      padding-top: env(safe-area-inset-top);
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
     }
     iframe {
       width: 100%;
@@ -29,10 +29,127 @@
       display: block;
       background-color: #FBF4EA;
     }
+
+    /* デモ案内モーダル */
+    .demo-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 34, 34, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    .demo-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .demo-modal {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 28px 24px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      border-top: 6px solid #EE3800;
+      color: #222222;
+      line-height: 1.7;
+    }
+    .demo-badge {
+      display: inline-block;
+      background: #FFF0EB;
+      color: #EE3800;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    .demo-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #111111;
+    }
+    .demo-text {
+      font-size: 13.5px;
+      color: #444444;
+      margin-bottom: 14px;
+    }
+    .demo-list {
+      background: #FBF4EA;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #333333;
+      margin-bottom: 20px;
+      list-style: none;
+    }
+    .demo-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 4px;
+    }
+    .demo-list li:last-child {
+      margin-bottom: 0;
+    }
+    .demo-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #EE3800;
+      font-weight: bold;
+    }
+    .demo-btn {
+      width: 100%;
+      background: #EE3800;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .demo-btn:hover {
+      background: #D63200;
+    }
+    .demo-btn:active {
+      transform: scale(0.98);
+    }
   </style>
 </head>
 <body>
+
+  <!-- ウェルカムモーダル -->
+  <div class="demo-overlay" id="demoOverlay">
+    <div class="demo-modal">
+      <span class="demo-badge">PORTFOLIO DEMO</span>
+      <h2 class="demo-title">ご覧いただきありがとうございます！</h2>
+      <p class="demo-text">
+        こちらはポートフォリオ公開用のデモ環境です。データはすべて架空のものを使用しておりますので、ぜひ実際に操作をお試しください。
+      </p>
+      <ul class="demo-list">
+        <li>「きになる」「見送り」ボタンの切り替え</li>
+        <li>ふせんメモの入力・保存</li>
+        <li>芸人の追加・削除や絞り込み検索</li>
+      </ul>
+      <button class="demo-btn" id="closeDemoBtn">アプリを試してみる</button>
+    </div>
+  </div>
+
   <iframe src="https://script.google.com/macros/s/AKfycbxYZTJuMdWh8oXuCAOgz0LcWmrHzcWUFeWCSMG2dEPJT4vGmYDDoPNltpeYg58FjNJp/exec" allow="clipboard-read; clipboard-write"></iframe>
+
+  <script>
+    document.getElementById('closeDemoBtn').addEventListener('click', function() {
+      document.getElementById('demoOverlay').classList.add('hidden');
+    });
+  </script>
 </body>
 </html>
-
