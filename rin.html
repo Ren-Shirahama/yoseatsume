@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>YOSEATSUME</title>
-  
   <meta name="robots" content="noindex, nofollow">
+  <title>YOSEATSUME</title>
+
   <meta name="theme-color" content="#FFFFFF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,8 +19,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #FFFFFF; /* ← ここを白に変更！ */
-      padding-top: env(safe-area-inset-top); /* 時計の裏の余白を白で確保 */
+      background-color: #FFFFFF;
+      padding-top: env(safe-area-inset-top);
     }
     iframe {
       width: 100%;
@@ -29,9 +29,60 @@
       display: block;
       background-color: #FBF4EA;
     }
+
+    /* 起動時のスプラッシュ画面（白背景＋中央アイコン） */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      object-fit: contain;
+      animation: splashPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashPop {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbzJLYnU2VsExI-BctCiWYbklzCSQPZCiIFbJE_RIJ1WNaCQCxa7nNSQ5d_irhFbb1n6/exec" allow="clipboard-read; clipboard-write"></iframe>
+
+  <!-- スプラッシュ画面 -->
+  <div class="splash-screen" id="splashScreen">
+    <img src="icon.png" alt="YOSEATSUME" class="splash-icon">
+  </div>
+
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbzJLYnU2VsExI-BctCiWYbklzCSQPZCiIFbJE_RIJ1WNaCQCxa7nNSQ5d_irhFbb1n6/exec" allow="clipboard-read; clipboard-write"></iframe>
+
+  <script>
+    const splash = document.getElementById('splashScreen');
+    const frame = document.getElementById('appFrame');
+
+    function hideSplash() {
+      setTimeout(function() {
+        splash.classList.add('fade-out');
+      }, 600); // アイコンがしっかり見えるように最低0.6秒表示してからフワッと消す
+    }
+
+    // GAS側の読み込みが終わったら消す
+    frame.addEventListener('load', hideSplash);
+    // 万が一通信が遅い場合でも最大3.5秒で必ず消す安全装置
+    setTimeout(hideSplash, 3500);
+  </script>
 </body>
 </html>
