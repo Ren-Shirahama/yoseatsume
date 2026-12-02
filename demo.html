@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>YOSEATSUME（ポートフォリオ用デモ）</title>
 
   <meta name="theme-color" content="#FFFFFF">
@@ -13,15 +15,21 @@
   <link rel="icon" type="image/png" href="icon.png">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
       width: 100%;
       height: 100%;
       overflow: hidden;
       background-color: #FFFFFF;
       padding-top: env(safe-area-inset-top);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
     }
+
     iframe {
       width: 100%;
       height: 100%;
@@ -52,16 +60,19 @@
       gap: 12px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+
     .demo-toast.hidden {
       opacity: 0;
       transform: translateY(-10px);
       pointer-events: none;
     }
+
     .demo-toast-body {
       font-size: 15px;
       line-height: 1.6;
       color: #333333;
     }
+
     .demo-toast-title {
       font-weight: 700;
       color: #111111;
@@ -70,6 +81,7 @@
       align-items: center;
       gap: 6px;
     }
+
     .demo-dot {
       width: 10px;
       height: 10px;
@@ -77,6 +89,7 @@
       background-color: #EE3800;
       display: inline-block;
     }
+
     .demo-close {
       align-self: flex-end;
       margin-top: -25px;
@@ -92,6 +105,7 @@
       flex-shrink: 0;
       transition: background 0.15s ease;
     }
+
     .demo-close:hover {
       background: #E8E3DA;
       color: #111111;
@@ -103,8 +117,48 @@
       fill: #626161;
       vertical-align: middle;
     }
+
+    /* 起動時のスプラッシュ画面（白背景＋中央アイコン） */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      object-fit: contain;
+      animation: splashPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashPop {
+      0% {
+        transform: scale(0.88);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <!-- 画面を塞がないカード -->
@@ -114,19 +168,42 @@
         <span class="demo-dot"></span>ポートフォリオ用デモ環境
       </div>
       ご覧いただきありがとうございます。<br>架空データを使用しておりますので、<svg class="nav-icon" viewBox="0 0 24 24">
-                <path
-                    d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1zm6 4.5l-1.3 2.6-2.9.4 2.1 2-.5 2.9 2.6-1.4 2.6 1.4-.5-2.9 2.1-2-2.9-.4L12 7.5z" />
-            </svg>(きになる)×(見送り)ボタンやメモ▼の追加、すきな芸人追加、削除などご自由に操作をお試しください。
+        <path
+          d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1zm6 4.5l-1.3 2.6-2.9.4 2.1 2-.5 2.9 2.6-1.4 2.6 1.4-.5-2.9 2.1-2-2.9-.4L12 7.5z" />
+      </svg>(きになる)×(見送り)ボタンやメモ▼の追加、すきな芸人追加、削除などご自由に操作をお試しください。
     </div>
     <button class="demo-close" id="closeDemoBtn">閉じる</button>
   </div>
 
-  <iframe src="https://script.google.com/macros/s/AKfycbxYZTJuMdWh8oXuCAOgz0LcWmrHzcWUFeWCSMG2dEPJT4vGmYDDoPNltpeYg58FjNJp/exec" allow="clipboard-read; clipboard-write"></iframe>
+  <!-- スプラッシュ画面 -->
+  <div class="splash-screen" id="splashScreen">
+    <img src="icon.png" alt="YOSEATSUME" class="splash-icon">
+  </div>
+
+  <iframe id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbxYZTJuMdWh8oXuCAOgz0LcWmrHzcWUFeWCSMG2dEPJT4vGmYDDoPNltpeYg58FjNJp/exec"
+    allow="clipboard-read; clipboard-write"></iframe>
 
   <script>
-    document.getElementById('closeDemoBtn').addEventListener('click', function() {
+    document.getElementById('closeDemoBtn').addEventListener('click', function () {
       document.getElementById('demoToast').classList.add('hidden');
     });
+
+    const splash = document.getElementById('splashScreen');
+    const frame = document.getElementById('appFrame');
+
+    function hideSplash() {
+      setTimeout(function () {
+        splash.classList.add('fade-out');
+      }, 600); // アイコンがしっかり見えるように最低0.6秒表示してからフワッと消す
+    }
+
+    // GAS側の読み込みが終わったら消す
+    frame.addEventListener('load', hideSplash);
+    // 万が一通信が遅い場合でも最大3.5秒で必ず消す安全装置
+    setTimeout(hideSplash, 3500);
+
   </script>
 </body>
+
 </html>
